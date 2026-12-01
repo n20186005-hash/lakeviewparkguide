@@ -1,0 +1,129 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import { canonicalFor } from '../data/park';
+
+const title = 'Pakistan Museum of Natural History, Islamabad';
+const path = '/pakistan-museum-of-natural-history/';
+const map = 'https://www.google.com/maps?cid=13513532780424720883';
+const location = 'https://www.pmnh.gov.pk/location/';
+const contact = 'https://www.pmnh.gov.pk/contact/';
+const hours = 'https://www.pmnh.gov.pk/timings/';
+const portal = 'https://pmnh.gov.pk/internship/Public/Contact.aspx';
+const exhibits = 'https://www.pmnh.gov.pk/exhibits/';
+const galleries = 'https://www.pmnh.gov.pk/galleries/';
+const cityListing = 'https://ictadministration.gov.pk/visitors-and-tourists-attraction/';
+const photo = '/images/pakistan-museum-of-natural-history-exterior.webp';
+const photoAlt = 'Exterior of the Pakistan Museum of Natural History in Islamabad';
+const photoSource = 'https://commons.wikimedia.org/wiki/File:Outside_of_Pakistan_Museum_of_Natural_History.jpg';
+const link = 'font-semibold text-[#143844] underline';
+const heading = 'text-2xl font-black text-[#143844]';
+const mapButton = 'inline-block rounded-full bg-[#143844] px-5 py-2.5 text-sm font-bold text-white!';
+const museum = {
+  '@context': 'https://schema.org',
+  '@type': 'Museum',
+  '@id': canonicalFor(path) + '#museum',
+  name: title,
+  alternateName: 'پاکستان میوزیم آف نیچرل ہسٹری',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Garden Avenue, Shakarparian H-7',
+    addressLocality: 'Islamabad',
+    addressCountry: 'PK',
+  },
+  url: 'https://www.pmnh.gov.pk/',
+  hasMap: map,
+  telephone: '+92-51-9249248',
+};
+---
+<SubpageLayout
+  title={title}
+  description="Plan a visit to Pakistan Museum of Natural History in Shakarparian. Find the Garden Avenue map, Friday prayer break, visitor contact and exhibits to look for."
+  path={path}
+  eyebrow="Shakarparian, Islamabad"
+  image={photo}
+  imageAlt={photoAlt}
+  aboutId={museum['@id']}
+  languages={['en', 'ur']}
+  lastUpdated="1 December 2026"
+  breadcrumb={[
+    { name: 'Home', href: '/' },
+    { name: 'Nearby attractions', href: '/nearby-attractions/' },
+    { name: 'Pakistan Museum of Natural History', href: path },
+  ]}
+  related={[
+    { label: 'Shakarparian & Pakistan Monument', href: '/shakarparian-pakistan-monument/' },
+    { label: 'Nearby attractions', href: '/nearby-attractions/' },
+  ]}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(museum)}></script>
+  <article id="english" lang="en" class="space-y-8 scroll-mt-20">
+    <p><a class={link} lang="ur" dir="rtl" href="#urdu">اردو میں پڑھیں</a></p>
+    <p class="text-lg leading-8 text-slate-700">Visit the Pakistan Museum of Natural History on Garden Avenue in Shakarparian for fossils, wildlife dioramas and rocks from across Pakistan. It’s an indoor stop to pair with a Lake View Park outing. Allow time to travel between the two.</p>
+
+    <figure id="museum-photo" class="scroll-mt-20">
+      <img src={photo} width="1280" height="960" alt={photoAlt} class="w-full rounded-[2rem] card-shadow" />
+      <figcaption class="mt-3 text-sm leading-6 text-slate-700">
+        <a class={link} href={photoSource}>Museum exterior, May 2017</a> by <a class={link} href="https://commons.wikimedia.org/wiki/User:Karishma_Ali">Karishma Ali</a> · <a class={link} href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Resized and converted to WebP.
+      </figcaption>
+    </figure>
+
+    <section class="space-y-3">
+      <h2 class={heading}>Address and visitor entrance</h2>
+      <p class="leading-8">Garden Avenue, Shakarparian H-7, Islamabad. For a taxi or ride-hailing drop-off, give the full name <strong>Pakistan Museum of Natural History (PMNH)</strong> and ask for the public entrance on arrival. Use the museum’s own destination on the map. The marker locates the museum grounds. Follow entrance signage or call reception for the current drop-off point or step-free access.</p>
+      <p class="leading-8">Shakarparian also has the <a class={link} href="/shakarparian-pakistan-monument/">Pakistan Monument and its museum</a>. If you plan to see both, set each destination separately in your map app.</p>
+      <p><a class={mapButton} href={map}>Open the museum in Google Maps</a></p>
+      <p class="text-sm leading-6"><a class={link} href={location}>Official location</a> · <a class={link} href={cityListing}>Islamabad visitor attractions</a></p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class={heading}>Opening hours and tickets</h2>
+      <p class="leading-8">The museum’s <a class={link} href={hours}>visitor timings page</a> lists 9 am–5 pm daily, with a Friday prayer break from 12:30 to 2 pm. Its <a class={link} href={portal}>internship contact page</a> gives 10 am–8 pm and the same Friday break. Call <a class={link} href="tel:+92519249248">051-9249248</a> before leaving for that day’s hours, last admission and current ticket prices. Ask about student or group admission when arranging a school visit.</p>
+      <p class="text-sm leading-6"><a class={link} href={contact}>Museum reception and contacts</a></p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class={heading}>What to see inside</h2>
+      <ol class="list-decimal space-y-2 ps-6 leading-8">
+        <li>Start with the fossil displays and look for the life-size <em>Baluchitherium</em> model. It represents a prehistoric relative of the rhinoceros found in Balochistan’s Bugti Hills.</li>
+        <li>Compare the whale shark exhibit with the blue whale displays. Look at the labels with children and talk about what makes one a fish and the other a mammal.</li>
+        <li>Finish with gemstones or the wildlife dioramas, depending on which galleries are open. If you visit the Rock Garden, look for the three rock groups represented in the collection.</li>
+      </ol>
+      <p class="leading-8">Ask at reception which displays are open that day. Follow the gallery signs for photography and keep the flash off.</p>
+      <p class="text-sm leading-6"><a class={link} href={exhibits}>Museum exhibits</a> · <a class={link} href={galleries}>Museum galleries</a></p>
+    </section>
+  </article>
+
+  <article id="urdu" lang="ur" dir="rtl" class="ur mt-12 space-y-8 scroll-mt-20 border-t border-slate-200 pt-8">
+    <header class="space-y-3">
+      <p><a class={link} href="#english" lang="en" dir="ltr">Read in English</a></p>
+      <h2 class={heading}>پاکستان میوزیم آف نیچرل ہسٹری، اسلام آباد</h2>
+      <p class="text-lg leading-8 text-slate-700">شکرپڑیاں کی گارڈن ایونیو پر واقع اس عجائب گھر میں فوسلز، جنگلی حیات کے قدرتی ماحول کی منظرکشی اور پاکستان کے مختلف علاقوں سے لائی گئی چٹانیں دیکھیں۔ لیک ویو پارک کے ساتھ اسی دن دونوں جگہوں کی سیر کی جا سکتی ہے۔ ایک جگہ سے دوسری جگہ جانے کے لیے وقت رکھیں۔</p>
+      <p><a class={link} href="#museum-photo">عجائب گھر کی بیرونی تصویر دیکھیں</a></p>
+    </header>
+
+    <section class="space-y-3">
+      <h3 class={heading}>پتہ اور عوامی داخلہ</h3>
+      <p class="leading-8">گارڈن ایونیو، شکرپڑیاں، <bdi dir="ltr">H-7</bdi>، اسلام آباد۔ ٹیکسی یا رائیڈ بک کرتے وقت منزل کا پورا نام <bdi lang="en" dir="ltr">Pakistan Museum of Natural History (PMNH)</bdi> دیں۔ نقشے کا نشان عجائب گھر کے احاطے کی جگہ دکھاتا ہے۔ پہنچ کر عوامی داخلے کے نشانات دیکھیں۔ گاڑی سے اترنے کی موجودہ جگہ یا سیڑھیوں کے بغیر داخلے کے لیے استقبالیہ سے پوچھیں۔</p>
+      <p class="leading-8">شکرپڑیاں میں <a class={link} href="/shakarparian-pakistan-monument/">یادگارِ پاکستان اور اس کا عجائب گھر</a> بھی ہیں۔ دونوں جگہ جانا ہو تو نقشے میں ہر منزل الگ منتخب کریں۔</p>
+      <p><a class={mapButton} href={map}>عجائب گھر کا نقشہ کھولیں</a></p>
+      <p class="text-sm leading-6"><a class={link} href={location}>عجائب گھر کی سرکاری ویب سائٹ پر پتہ</a> · <a class={link} href={cityListing}>اسلام آباد کے سیاحتی مقامات</a></p>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class={heading}>اوقات اور ٹکٹ</h3>
+      <p class="leading-8"><a class={link} href={hours}>عجائب گھر کے وزٹ والے صفحے</a> پر روزانہ صبح ۹ سے شام ۵ بجے تک کے اوقات درج ہیں۔ جمعے کی نماز کا وقفہ دوپہر ساڑھے ۱۲ سے ۲ بجے تک ہے۔ <a class={link} href={portal}>انٹرن شپ کے رابطہ صفحے</a> پر صبح ۱۰ سے رات ۸ بجے تک کے اوقات اور جمعے کا یہی وقفہ دیا گیا ہے۔ روانگی سے پہلے <a class={link} href="tel:+92519249248"><bdi dir="ltr">051-9249248</bdi></a> پر اس دن کے اوقات، آخری داخلے اور ٹکٹ کی موجودہ قیمت معلوم کریں۔ اسکول کے دورے کے لیے طلبہ اور گروپ کے داخلے کے بارے میں بھی پوچھ لیں۔</p>
+      <p class="text-sm leading-6"><a class={link} href={contact}>استقبالیہ اور رابطے</a></p>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class={heading}>اندر کیا دیکھیں</h3>
+      <ol class="list-decimal space-y-2 ps-6 leading-8">
+        <li>فوسلز سے آغاز کریں۔ بگٹی پہاڑیوں، بلوچستان میں ملنے والے قدیم جانور بلوچیتھیریم کا اصل قد و قامت کا ماڈل دیکھیں۔ یہ گینڈے کا قدیم رشتہ دار تھا۔</li>
+        <li>وہیل شارک اور نیلی وہیل کی نمائشوں کا موازنہ کریں۔ بچوں کے ساتھ معلوماتی تختیاں پڑھیں اور دیکھیں کہ ایک مچھلی ہے اور دوسری ممالیہ۔</li>
+        <li>آخر میں کھلی ہوئی گیلریوں میں قیمتی پتھر یا جنگلی حیات کے مناظر دیکھیں۔ چٹانوں کے باغ میں جائیں تو چٹانوں کی تین اقسام تلاش کریں۔</li>
+      </ol>
+      <p class="leading-8">استقبالیہ سے پوچھ لیں کہ آج کون سی نمائشیں کھلی ہیں۔ تصویر لینے کے لیے گیلری کی ہدایات دیکھیں اور فلیش بند رکھیں۔</p>
+      <p class="text-sm leading-6"><a class={link} href={exhibits}>عجائب گھر کی نمائشیں</a> · <a class={link} href={galleries}>عجائب گھر کی گیلریاں</a></p>
+    </section>
+  </article>
+</SubpageLayout>
